@@ -1,6 +1,8 @@
+import { PROMO } from "@/data/promo";
+
 const FRASES = [
   "Street Carioca",
-  "Street Abacaxi",
+  ...(PROMO.activa ? ["Promo: 2 Carioca por $50.000"] : ["Street Abacaxi"]),
   "La calle también come rico",
   "Buena comida, buena gente",
   "Est. 2026",

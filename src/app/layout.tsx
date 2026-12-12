@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Outfit, Permanent_Marker, Plus_Jakarta_Sans } from "next/font/google";
+import { PROMO } from "@/data/promo";
 import "./globals.css";
 
 const outfit = Outfit({
@@ -21,8 +22,9 @@ const marker = Permanent_Marker({
 });
 
 const titulo = "Elegant Street · Hamburguesas a domicilio en Unidad Siempre Verde";
-const descripcion =
-  "Clásica, Doble, Street Carioca y Street Abacaxi desde $28.000. Pide viernes, sábado y domingo desde las 4:00 p. m. y recíbela en tu apartamento.";
+const descripcion = PROMO.activa
+  ? "Promo de feria: 2 Street Carioca por $50.000 (una a $25.000). Pide en dos toques y recíbela en tu apartamento."
+  : "Clásica, Doble, Street Carioca y Street Abacaxi desde $28.000. Pide viernes, sábado y domingo desde las 4:00 p. m. y recíbela en tu apartamento.";
 
 // Netlify define URL (dominio principal) al construir; SITIO_URL permite forzar otro
 const sitio = process.env.SITIO_URL || process.env.URL || "http://localhost:3200";

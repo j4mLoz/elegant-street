@@ -7,7 +7,7 @@ import Marquesina from "./Marquesina";
 /** Retraso escalonado de la entrada, en ms */
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as CSSProperties;
 
-export default function Hero({ estado }: { estado: EstadoServicio | null }) {
+export default function Hero({ estado, promo = false }: { estado: EstadoServicio | null; promo?: boolean }) {
   return (
     <header className="grano relative isolate flex min-h-[100svh] flex-col overflow-hidden bg-negro">
       <div
@@ -84,10 +84,10 @@ export default function Hero({ estado }: { estado: EstadoServicio | null }) {
 
           <div className="entra mt-6 flex flex-wrap items-center gap-5" style={d(900)}>
             <a
-              href="#menu"
+              href={promo ? "#promo" : "#menu"}
               className="btn-oro inline-flex items-center gap-3 bg-oro px-8 py-4 font-display text-lg font-extrabold uppercase tracking-widest text-negro shadow-[5px_5px_0_0_rgba(255,255,255,0.35)] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[3px_3px_0_0_rgba(255,255,255,0.35)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-oro"
             >
-              Pedir ahora <span aria-hidden="true">→</span>
+              {promo ? "Pedir la promo" : "Pedir ahora"} <span aria-hidden="true">→</span>
             </a>
             <a
               href="#historia"

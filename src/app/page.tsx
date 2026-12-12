@@ -4,10 +4,12 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Historia from "@/components/Historia";
 import Menu from "@/components/Menu";
+import PromoEvento from "@/components/PromoEvento";
 import RegistroVisita from "@/components/RegistroVisita";
 import { CarritoProvider } from "@/context/CarritoContext";
 import { CARTELES } from "@/data/carteles";
 import { PRODUCTOS } from "@/data/menu";
+import { PROMO } from "@/data/promo";
 import { obtenerEstado } from "@/lib/servicio";
 
 // El horario y el cupo cambian minuto a minuto: se consulta en cada visita
@@ -32,16 +34,25 @@ export default async function Home() {
         ),
         ...deLaBase,
       }
-    : respaldo;
+    : { ...respaldo, ...(PROMO.activa ? { [PROMO.productoId]: PROMO.precioUnidad } : {}) };
+
+  // Durante la promo se esconden los productos apagados, aunque la base aún los tenga activos
+  if (PROMO.activa) for (const id of PROMO.ocultos) delete precios[id];
+  const precioPromo = PROMO.activa ? precios[PROMO.productoId] : undefined;
 
   return (
     <CarritoProvider precios={precios}>
       <RegistroVisita />
       <main>
-        <Hero estado={estado} />
-        <Cartel cartel={CARTELES.cuatro} fondo="carbon" />
+        <Hero estado={estado} promo={precioPromo !== undefined} />
+        {precioPromo !== undefined ? (
+          <PromoEvento precio={precioPromo} />
+        ) : (
+          <Cartel cartel={CARTELES.cuatro} fondo="carbon" />
+        )}
         <Menu precios={precios} />
-        <Cartel cartel={CARTELES.carta} invertido fondo="carbon" />
+        {/* La carta trae los precios de siempre dentro de la imagen: se esconde en la promo */}
+        {precioPromo === undefined && <Cartel cartel={CARTELES.carta} invertido fondo="carbon" />}
         <Historia />
       </main>
       <Footer />
